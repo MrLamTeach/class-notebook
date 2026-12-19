@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lam's class notebook</title>
+<meta name="claude:search" content="A shared class notebook with sections and pages, similar to OneNote, with collapsible sections and subpages, where every page is an infinite whiteboard. People write and draw on lined or grid paper with fountain, ball, brush and pencil strokes, highlighters, shapes and text, write on uploaded PDFs and images, and shapes snap to a grid, angles and each other. Several people can edit a page at once, with bubbles showing who is here and who is editing, and pages export to PDF. Three pastel styles to choose from, around white exercise-book paper.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Lexend:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap">
+<script>{let k='seaside';try{k=JSON.parse(localStorage.getItem('lamnb:look'))||k}catch{}if(k!=='sorbet')document.documentElement.dataset.look=k}</script>
+<link rel="stylesheet" href="app.css"></head><body>
+<div id="app">
+<header>
+ <button id="menu" class="ic" aria-label="Sections and pages" title="Sections and pages"></button>
+ <h1 id="nbname">Lam's class notebook</h1>
+ <span id="state" role="status">Opening…</span>
+ <button id="people" hidden></button>
+ <button id="style" class="ic" aria-label="Notebook style" title="Notebook style"></button>
+ <button id="share" class="cta">Share</button>
+</header>
+<div id="tools" role="toolbar" aria-label="Drawing tools"></div>
+<main>
+ <nav id="side" aria-label="Notebook"><div id="top"><input id="find" type="search" placeholder="Search pages" aria-label="Search pages"><button id="foldall" class="ic"></button></div><div id="list"></div></nav>
+ <div id="desk"><div id="empty"><p>Opening your notebook…</p></div><div id="wrap" hidden><div id="paper"></div><div id="margin"></div><div id="page">
+  <div id="imgs"></div><div id="texts"></div><svg id="ink"></svg><svg id="live"></svg><div id="edit"></div><div id="pdfb"></div><div id="tips"></div></div>
+  <button id="lost" hidden>Back to my notes</button></div></div>
+</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<div id="jobs" role="status" aria-label="PDF uploads" hidden></div>
+<div id="selbar" hidden></div>
+<div id="note" role="alert" hidden></div>
+<dialog id="dlg"></dialog>
+<input id="file" type="file" multiple hidden aria-label="Choose an image or PDF">
+</div>
+<script src="config.js"></script><script src="stores.js"></script><script src="pens.js"></script><script src="people.js"></script><script src="setup.js"></script><script src="app.js"></script>
+</body></html>
