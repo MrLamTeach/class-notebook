@@ -59,9 +59,14 @@ async function ClaudeStore(){
       return p=>room.presence(p).catch(()=>{})}}
 }
 
+// Images already seen are kept on this device, so each one is downloaded only once.
+const shelf=(()=>{let d;const open=()=>d??=new Promise(r=>{try{const q=indexedDB.open('lamnb-images',1);q.onupgradeneeded=()=>q.result.createObjectStore('i');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}});
+  const go=async(m,f)=>{const b=await open();if(!b)return;return new Promise(r=>{try{const q=f(b.transaction('i',m).objectStore('i'));q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch{r()}})};
+  return{get:k=>go('readonly',o=>o.get(k)),set:(k,v)=>go('readwrite',o=>o.put(v,k))}})();
+
 // Firebase Realtime Database, for a class: the teacher signs in, students join by link.
 function FireStore(app,nb,owner){
-  const d=app.database(),r=p=>d.ref(p),me=app.auth().currentUser.uid,cache={};
+  const d=app.database(),r=p=>d.ref(p),me=app.auth().currentUser.uid,cache=new Map,keep=(i,u)=>{cache.set(i,u);if(cache.size>80)cache.delete(cache.keys().next().value);return u};
   const s={kind:'fire',me,owner,write:true,nb,
     watch(f,e){let S,P;const t=()=>S&&P&&f({secs:S,pages:P,fresh:true});
       r(`sec/${nb}`).on('value',x=>{S=x.val()||{};t()},e);r(`pages/${nb}`).on('value',x=>{P=x.val()||{};t()},e);
@@ -74,8 +79,8 @@ function FireStore(app,nb,owner){
     setSec:(i,v)=>r(`sec/${nb}/${i}`).set(v),setPage:(i,v)=>r(`pages/${nb}/${i}`).set(v),delSec:i=>r(`sec/${nb}/${i}`).remove(),
     setH:(i,h)=>r(`pages/${nb}/${i}/h`).set(h),setOpen:v=>r(`nb/${nb}/open`).set(v),setSignin:v=>r(`nb/${nb}/signin`).set(v),
     async delPage(i){await r(`items/${nb}/${i}`).remove();await r(`pages/${nb}/${i}`).remove()},
-    async upload(b){const i=uid(16),u=await new Promise((a,z)=>{const f=new FileReader;f.onload=()=>a(f.result);f.onerror=z;f.readAsDataURL(b)});cache[i]=u;await r(`img/${nb}/${i}`).set(u);return i},
-    async src(i){return cache[i]??=(await r(`img/${nb}/${i}`).once('value')).val()||''},
+    async upload(b){const i=uid(16),u=await new Promise((a,z)=>{const f=new FileReader;f.onload=()=>a(f.result);f.onerror=z;f.readAsDataURL(b)});await r(`img/${nb}/${i}`).set(u);shelf.set(i,u);return i},lazy:true,
+    async src(i){if(cache.has(i))return cache.get(i);let u=await shelf.get(i);if(!u){u=(await r(`img/${nb}/${i}`).once('value')).val()||'';if(u)shelf.set(i,u)}return keep(i,u)},
     async here(f){const tab=uid(8),m=r(`here/${nb}/${me}/${tab}`);let st={},on=false;
       const body=()=>({name:String(s.ident.name||'').slice(0,40),si:!app.auth().currentUser.isAnonymous,ch:st.ch||'0.0.0',pg:st.pg||'',ed:!!st.ed,an:!!st.an}),send=()=>on&&m.set(body()).catch(()=>{});
       r('.info/connected').on('value',x=>{on=!!x.val();if(on){m.onDisconnect().remove();send()}s.onnet?.(on)});
