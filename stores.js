@@ -45,7 +45,7 @@ async function ClaudeStore(){
       for(const[id,v]of ch){const it=v||{id,del:1,v:ch.v},sz=JSON.stringify(it).length;let c=o.where[id];
         if(!c){c=ses+'-'+o.n;if(!o.chunks[c]||o.chunks[c].size+sz>LIMIT){if(o.chunks[c])c=ses+'-'+(++o.n);o.chunks[c]={items:{},size:0}}o.where[id]=c}
         const k=o.chunks[c];k.size+=sz-(k.items[id]?JSON.stringify(k.items[id]).length:0);k.items[id]=it;k.dirty=true}
-      await new Promise(r=>setTimeout(r,250));
+      await new Promise(r=>setTimeout(r,90));
       while(o.busy)await new Promise(r=>setTimeout(r,60));
       await flush(o,pid)},
     async all(pid){const m=merge((await db.collection(`pages/${pid}/ink`).get()).docs);return Object.values(m).map(x=>real(x.it)).filter(Boolean)},
@@ -54,6 +54,9 @@ async function ClaudeStore(){
     async upload(b){if(!assets)throw{message:'Images can only be added by people who can edit this notebook.'};return(await assets.upload(b)).id},src:async r=>'/_blob/'+r,
     // who has the notebook open: names come from Claude, and only as each viewer is allowed to see them
     async here(f){const room=await claude.use('room');if(!room)return null;let n=0;
+      this.live=(g,i)=>{let d={g,i};for(let k=2;JSON.stringify(d).length>3500&&i.p&&k<40;k++){const a=i.p.split(' '),r=(i.r||'').split(' '),q=[],w=[];for(let j=0;j<a.length/2;j++)if(j%k===0||j===a.length/2-1){q.push(a[j*2],a[j*2+1]);if(i.r)w.push(r[j])}d={g,i:{...i,p:q.join(' '),...(i.r?{r:w.join(' ')}:{})}}}if(JSON.stringify(d).length<3900)room.emit('ink',d).catch(()=>{})};
+      this.unlive=(g,x)=>room.emit('ink',{g,x}).catch(()=>{});
+      room.on?.('ink',m=>{if(!m.sameTab&&m.data&&typeof m.data==='object')this.onlive?.(m.data)},()=>{});
       room.onPeers(async({peers})=>{const t=++n,l=peers.filter(p=>p.kind==='viewer'),ids=[...new Set(l.map(p=>p.by).filter(Boolean))],ps=ids.length&&user?await user.profiles(ids):{};if(t!==n)return;
         f(l.map(p=>{const q=p.presence,u=ps[p.by];return{k:p.by||p.peer,item:q.k,me:p.isMe,tab:p.sameTab,name:u?.name||'',img:u?.name?u.avatarUrl:'',signed:!!u?.name,an:!!q.an,ch:q.ch,pg:q.pg,ed:!!q.ed}}))},()=>f([]));
       return p=>room.presence(p).catch(()=>{})}}
@@ -67,6 +70,8 @@ const shelf=(()=>{let d;const open=()=>d??=new Promise(r=>{try{const q=indexedDB
 // Firebase Realtime Database, for a class: the teacher signs in, students join by link.
 function FireStore(app,nb,owner){
   const d=app.database(),r=p=>d.ref(p),me=app.auth().currentUser.uid,cache=new Map,keep=(i,u)=>{cache.set(i,u);if(cache.size>80)cache.delete(cache.keys().next().value);return u};
+  /* images use their own web requests, so they never hold up live writing */
+  const base=app.options?.databaseURL?.replace(/\/+$/,''),web=async(i,o)=>{if(!base)throw Error('no address');const t=await app.auth().currentUser.getIdToken(),q=await fetch(`${base}/img/${nb}/${i}.json?auth=${encodeURIComponent(t)}${o?'&print=silent':''}`,o);if(!q.ok)throw Error('image '+q.status);return o?null:q.json()};
   const s={kind:'fire',me,owner,write:true,nb,
     watch(f,e){let S,P;const t=()=>S&&P&&f({secs:S,pages:P,fresh:true});
       r(`sec/${nb}`).on('value',x=>{S=x.val()||{};t()},e);r(`pages/${nb}`).on('value',x=>{P=x.val()||{};t()},e);
@@ -75,12 +80,13 @@ function FireStore(app,nb,owner){
       q.on('child_added',add);q.on('child_changed',add);q.on('child_removed',x=>f([[x.key,null]],true));
       q.once('value').then(()=>{first=false;f(buf,true)});return()=>q.off()},
     async put(pid,ch){const u={};for(const[i,v]of ch)u[i]=v||null;await r(`items/${nb}/${pid}`).update(u)},
+    live(pid,i){r(`items/${nb}/${pid}/${i.id}`).set(i).catch(()=>{})},unlive(pid,i){r(`items/${nb}/${pid}/${i}`).remove().catch(()=>{})},
     async all(pid){return Object.values((await r(`items/${nb}/${pid}`).once('value')).val()||{})},
     setSec:(i,v)=>r(`sec/${nb}/${i}`).set(v),setPage:(i,v)=>r(`pages/${nb}/${i}`).set(v),delSec:i=>r(`sec/${nb}/${i}`).remove(),
     setH:(i,h)=>r(`pages/${nb}/${i}/h`).set(h),setOpen:v=>r(`nb/${nb}/open`).set(v),setSignin:v=>r(`nb/${nb}/signin`).set(v),
     async delPage(i){await r(`items/${nb}/${i}`).remove();await r(`pages/${nb}/${i}`).remove()},
-    async upload(b){const i=uid(16),u=await new Promise((a,z)=>{const f=new FileReader;f.onload=()=>a(f.result);f.onerror=z;f.readAsDataURL(b)});await r(`img/${nb}/${i}`).set(u);shelf.set(i,u);return i},lazy:true,
-    async src(i){if(cache.has(i))return cache.get(i);let u=await shelf.get(i);if(!u){u=(await r(`img/${nb}/${i}`).once('value')).val()||'';if(u)shelf.set(i,u)}return keep(i,u)},
+    async upload(b){const i=uid(16),u=await new Promise((a,z)=>{const f=new FileReader;f.onload=()=>a(f.result);f.onerror=z;f.readAsDataURL(b)});try{await web(i,{method:'PUT',body:JSON.stringify(u)})}catch{await r(`img/${nb}/${i}`).set(u)}shelf.set(i,u);return i},lazy:true,
+    async src(i){if(cache.has(i))return cache.get(i);let u=await shelf.get(i);if(!u){try{u=await web(i)||''}catch{u=(await r(`img/${nb}/${i}`).once('value')).val()||''}if(u)shelf.set(i,u)}return keep(i,u)},
     async here(f){const tab=uid(8),m=r(`here/${nb}/${me}/${tab}`);let st={},on=false;
       const body=()=>({name:String(s.ident.name||'').slice(0,40),si:!app.auth().currentUser.isAnonymous,ch:st.ch||'0.0.0',pg:st.pg||'',ed:!!st.ed,an:!!st.an}),send=()=>on&&m.set(body()).catch(()=>{});
       r('.info/connected').on('value',x=>{on=!!x.val();if(on){m.onDisconnect().remove();send()}s.onnet?.(on)});
