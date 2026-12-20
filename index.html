@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 <html lang="en-AU"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lam's class notebook</title>
-<meta name="claude:search" content="A shared class notebook with sections and pages, similar to OneNote, with collapsible sections and subpages, where every page is an infinite whiteboard. People write and draw on lined or grid paper with fountain, ball, brush and pencil strokes, highlighters, shapes and text, write on uploaded PDFs and images, and shapes snap to a grid, angles and each other. Several people can edit a page at once, with bubbles showing who is here and who is editing, and pages export to PDF. Three pastel styles to choose from, around white exercise-book paper.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Lexend:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap">
-<script>{let k='seaside';try{k=JSON.parse(localStorage.getItem('lamnb:look'))||k}catch{}if(k!=='sorbet')document.documentElement.dataset.look=k}</script>
+<meta name="claude:search" content="A shared class notebook with sections and pages, similar to OneNote, with collapsible sections and subpages, where every page is an infinite whiteboard. People write and draw on lined or grid paper with fountain, ball, brush and pencil strokes, highlighters, shapes and text, write on uploaded PDFs and images, and shapes snap to a grid, angles and each other. Several people can edit a page at once, with bubbles showing who is here and who is editing, and pages export to PDF. A science lab look with graph paper, a dark teal board and white tiles, plus three pastel styles.">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Notebook"><meta name="theme-color" content="#e7f5f1">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fredoka:wght@500;600;700&family=Lexend:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap">
+<script>{let k='lab';try{k=JSON.parse(localStorage.getItem('lamnb:look2'))||k}catch{}if(k!=='sorbet')document.documentElement.dataset.look=k}</script>
 <link rel="stylesheet" href="app.css"></head><body>
 <div id="app">
 <header>
  <button id="menu" class="ic" aria-label="Sections and pages" title="Sections and pages"></button>
- <h1 id="nbname">Lam's class notebook</h1>
+ <div id="brand"><h1 id="nbname">Lam's class notebook</h1><small>Lam's Education</small></div>
  <span id="state" role="status">Opening…</span>
  <button id="people" hidden></button>
  <button id="style" class="ic" aria-label="Notebook style" title="Notebook style"></button>
