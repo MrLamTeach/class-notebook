@@ -34,7 +34,14 @@ const PENS={
  pencil:{n:'Pencil',d:'Soft, grainy line for sketching',size:1.7,thin:.45,sm:.5,ts:.8,te:1.4}};
 const penW=i=>i.w*(PENS[i.br]?.size||1);
 // pts: [[x,y],...], r: pressures 0..1
-function penOutline(i,pts,r){const b=PENS[i.br]||PENS.ball,size=penW(i);let L=0;for(let k=1;k<pts.length;k++)L+=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);
+// Round off the corners between pen readings: a curve through every point, with evenly spaced steps and settled pressure.
+function silk(pts,r,step){const n=pts.length;if(n<3)return[pts,r];const R=pts.map((_,k)=>{let t=0,w=0;for(let j=-2;j<=2;j++){const v=r[Math.max(0,Math.min(n-1,k+j))]??.5,q=3-Math.abs(j);t+=v*q;w+=q}return t/w}),P=[pts[0]],Q=[R[0]];
+ for(let k=0;k<n-1;k++){const a=pts[Math.max(0,k-1)],b=pts[k],c=pts[k+1],d=pts[Math.min(n-1,k+2)],L=Math.hypot(c[0]-b[0],c[1]-b[1]),m=Math.min(24,Math.ceil(L/step)),la=Math.hypot(b[0]-a[0],b[1]-a[1])||L,ld=Math.hypot(d[0]-c[0],d[1]-c[1])||L,
+   // tangents scaled by neighbouring gaps so uneven speed never makes loops
+   t1=[0,1].map(x=>(c[x]-a[x])/(la+L||1)*L),t2=[0,1].map(x=>(d[x]-b[x])/(L+ld||1)*L);
+  for(let j=1;j<=m;j++){const u=j/m,u2=u*u,u3=u2*u,h=[2*u3-3*u2+1,u3-2*u2+u,3*u2-2*u3,u3-u2];P.push([0,1].map(x=>h[0]*b[x]+h[1]*t1[x]+h[2]*c[x]+h[3]*t2[x]));Q.push(R[k]+(R[k+1]-R[k])*u)}}
+ return[P,Q]}
+function penOutline(i,pts,r){[pts,r]=silk(pts,r,Math.max(2.5,penW(i)*.6));const b=PENS[i.br]||PENS.ball,size=penW(i);let L=0;for(let k=1;k<pts.length;k++)L+=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);
  const tp=(t,cut)=>cut||L<size*2?0:Math.min(size*t,L*.35);
  const q=[];let run=0;for(let k=0;k<pts.length;k++){const p=pts[k],o=q.at(-1);let d=0,v=[0,0];if(o){const x=o.point[0]-p[0],y=o.point[1]-p[1];d=Math.hypot(x,y);if(d<.05)continue;v=[x/d,y/d]}run+=d;q.push({point:[p[0],p[1]],pressure:r[k]??.5,vector:v,distance:d,runningLength:run})}
  if(q.length===1)q.push({point:[q[0].point[0]+.6,q[0].point[1]+.6],pressure:q[0].pressure,vector:[-.7071,-.7071],distance:.85,runningLength:.85});q[0].vector=q[1].vector;
