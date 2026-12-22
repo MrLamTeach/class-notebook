@@ -177,4 +177,33 @@ header{padding:calc(6px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-i
 @media(max-width:600px){[data-look=lab] #app{padding:0;gap:0}[data-look=lab] header{padding-inline:10px;padding-bottom:7px}[data-look=lab] h1{font-size:18px}[data-look=lab] #brand small{display:none}[data-look=lab] #brand{flex:1 1 40px}[data-look=lab] #desk{border-radius:0}[data-look=lab] #tools{border-radius:16px 16px 0 0;border-width:1px 0 0;box-shadow:0 -4px 14px #0d3b3a1f}}
 @media(max-height:480px) and (orientation:landscape){[data-look=lab] #app{padding:0 6px;gap:4px}[data-look=lab] #brand small{display:none}[data-look=lab] h1{font-size:18px}[data-look=lab] #desk{border-radius:10px 10px 0 0}}
 @media(pointer:coarse) and (min-width:901px){[data-look=lab] #side{width:270px}}
-@media(min-width:1101px) and (max-width:1520px){#tools{gap:0}#tools .ic{width:37px}#tools .grp{gap:0;padding-right:4px;margin-right:4px}#tools .txtb{padding:0 7px}#tools input[type=range]{width:66px}.sw{width:28px}.nib{width:26px}}
+@media(min-width:1101px) and (max-width:1520px) and (pointer:fine){#tools{gap:0}#tools .ic{width:37px}#tools .grp{gap:0;padding-right:4px;margin-right:4px}#tools .txtb{padding:0 7px}#tools input[type=range]{width:66px}.sw{width:28px}.nib{width:26px}}
+/* polish: quiet chrome, one accent, even spacing */
+[data-look=lab] body{background-image:none}
+[data-look=lab] #app{padding:8px 16px 16px;gap:12px}
+[data-look=lab] header{gap:8px}
+[data-look=lab] h1{font-weight:600}
+[data-look=lab] .cta,[data-look=lab] .bad{font-weight:600;box-shadow:none}
+[data-look=lab] .cta:hover{background:color-mix(in srgb,var(--y) 88%,#000)}
+[data-look=lab] .txtb,[data-look=lab] dialog h2,[data-look=lab] #empty h2{font-weight:600}
+[data-look=lab] #tools{box-shadow:none;padding:4px 8px}
+[data-look=lab] #tools .grp{gap:4px;padding-right:8px;margin-right:8px}
+[data-look=lab] #tools button[aria-pressed=true]:not(.sw),[data-look=lab] #tools button[aria-expanded=true]{background:var(--pick);color:var(--act)}
+[data-look=lab] #tools button[data-t][aria-pressed=true],[data-look=lab] #tools button[data-a=shapes][aria-pressed=true]{background:var(--y);color:var(--yi)}
+[data-look=lab] #tools button:not([aria-pressed=true]):not(.sw):hover{background:color-mix(in srgb,var(--pick) 60%,transparent)}
+[data-look=lab] #side{width:248px;padding:12px 8px;box-shadow:none}
+[data-look=lab] #top{margin-bottom:4px}
+[data-look=lab] .sec,[data-look=lab] .sec.shut{margin-top:16px;min-height:32px}[data-look=lab] #list>.sec:first-child{margin-top:8px}
+[data-look=lab] .sec b{font-weight:600}
+[data-look=lab] .pg{box-shadow:none;font-weight:500;min-height:32px;margin:4px 0 0 calc(var(--lv)*12px);border-radius:8px}
+[data-look=lab] .pg>button[data-pg]{min-height:32px;padding:4px}
+[data-look=lab] .pg[aria-current]{box-shadow:none;font-weight:600}
+[data-look=lab] #side .add{margin-top:12px!important;font-weight:500}
+[data-look=lab] #desk{box-shadow:0 0 0 1px var(--line),0 4px 16px #0d3b3a14}
+[data-look=lab] #jobs,[data-look=lab] .pop,[data-look=lab] dialog{box-shadow:0 8px 24px #0d3b3a24}
+@media(pointer:coarse){[data-look=lab] .sec,[data-look=lab] .pg,[data-look=lab] .pg>button[data-pg]{min-height:40px}}
+@media(max-width:900px){[data-look=lab] #side{width:min(296px,86vw);box-shadow:8px 0 24px #0d3b3a33}}
+@media(max-width:600px){[data-look=lab] #app{padding:0;gap:0}[data-look=lab] #tools{box-shadow:0 -4px 16px #0d3b3a14;padding:4px}}
+@media(max-height:480px) and (orientation:landscape){[data-look=lab] #app{padding:0 8px;gap:4px}}
+@media(min-width:1101px) and (max-width:1520px) and (pointer:fine){[data-look=lab] #tools .grp{gap:0;padding-right:4px;margin-right:4px}}
+[data-look=lab] .pg>button[data-pg]{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;padding-block:6px}
