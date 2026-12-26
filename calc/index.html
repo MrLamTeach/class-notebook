@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lam's Education calculator</title>
+<meta name="claude:search" content="An on-screen scientific calculator for classrooms with three keypads: 82 series 1st edition, 82 series 2nd edition and 8200 series II. People press the keys, see textbook fractions, surds and powers, and play step-by-step demonstrations that light up each key. A charcoal calculator with blue or black top keys and grey, black or violet function keys and bright delete and clear keys sits beside a list of demonstrations and a strip of the keys pressed. Also known as a calculator emulator or simulator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17181b);--ink:light-dark(#1b1c20,#f0eee9);--soft:light-dark(#5a5d66,#b3b5bd);--line:light-dark(#d9dade,#3a3c43);--field:light-dark(#cfe5e3,#12302f);--body:#17595c;--case:#2d2f35;--edge:#17181c;--fn:#1c6d71;--top:#1f55ad;--act:light-dark(#17595c,#9fd6d2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-model=c2]{--fn:#0b0c0e;--top:#0b0c0e}
+[data-model=c1]{--field:light-dark(#f6d3c6,#3b1d15);--body:#a63f28;--fn:#5b5e68;--act:light-dark(#96371f,#f3a78f)}
+[data-model=cw]{--field:light-dark(#dcd8f0,#231f3d);--body:#3d3768;--fn:#5a50a0;--act:light-dark(#3d3768,#beb6ee)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+h1,h2,p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>if(/[?&]in=notebook/.test(location.search))document.documentElement.classList.add("inbook")</script><style>.inbook body{background:var(--field)}.inbook header{padding:8px 12px}.inbook h1{display:none}.inbook .models{width:100%;justify-content:center;flex-wrap:nowrap;gap:4px}.inbook .models button{min-height:36px;padding:4px 8px;font-size:13px;flex:1 1 0}.inbook .stage{padding:12px 12px 16px}</style></head><body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding:14px max(16px,3vw)}
+h1{font-size:24px;line-height:1.1;font-weight:700;margin-right:auto}
+.models{display:flex;flex-wrap:wrap;gap:6px}
+.models button{min-height:44px;padding:6px 14px;border:1.5px solid var(--line);background:none;border-radius:8px;font-weight:600;font-size:15px;line-height:1.2}
+.models button[aria-pressed=true]{background:var(--body);border-color:var(--body);color:#fff}
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){main{grid-template-columns:minmax(330px,1.1fr) minmax(0,1fr)}}
+</style>
+<header><h1>Lam's Education calculator</h1><div class="models" id="models" role="group" aria-label="Calculator model"></div></header>
+<main>
+<style>
+.stage{background:var(--field);padding:24px 16px 28px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.calc{container-type:inline-size;width:min(100%,430px,max(318px,(100vh - 118px)/2.02));background:var(--case);border-radius:26px;box-shadow:inset 0 2px 0 #ffffff40,inset 0 -5px 0 var(--edge),0 14px 24px -12px #0007;user-select:none;-webkit-user-select:none}
+.in{padding:4.5cqw 4.5cqw 6cqw}
+.lcd{background:#dfe6d3;color:#16200f;border-radius:10px;height:42cqw;padding:1.6cqw 2.4cqw;font:600 6.2cqw/1.25 "Red Hat Mono",ui-monospace,monospace;display:flex;flex-direction:column;overflow:hidden;box-shadow:inset 0 3px 6px #0005;position:relative}
+.lcd.off{background:#aab09f}.lcd.off *{visibility:hidden}
+.ind{display:flex;gap:2.2cqw;height:4.2cqw;font-size:3.3cqw;line-height:4.2cqw;flex:none}.ind b{background:#16200f;color:#dfe6d3;padding:0 1cqw;border-radius:2px}.ind .hist{margin-left:auto}
+.exp{flex:1;overflow:hidden;min-height:0;padding-top:1.4cqw}.ans{flex:none;align-self:flex-end;max-width:100%;padding-top:.5cqw}
+.r{display:inline-flex;align-items:center;white-space:pre}
+.g{display:inline-flex;align-items:flex-start}.sup{font-size:.68em;line-height:1.1;margin-top:-.32em;padding-left:.05em}
+.f{display:inline-flex;flex-direction:column;align-items:center;margin:0 .12em;line-height:1.12;font-size:.86em}.f>:first-child{border-bottom:.09em solid;padding:0 .12em;min-width:100%;justify-content:center}
+.q{display:inline-flex;align-items:stretch}.q>svg{width:.5em;flex:none;align-self:stretch}.q>.r{border-top:.09em solid;padding:0 .1em;margin-left:-.02em}
+.ix{font-size:.55em;align-self:flex-start;margin-right:-.35em;line-height:1;z-index:1}
+.abs{border-left:.09em solid;border-right:.09em solid;padding:0 .14em;margin:0 .08em}
+.sub{font-size:.6em;align-self:flex-end}.sg{display:inline-flex;flex-direction:column;align-items:center;font-size:.6em;line-height:1.05}.sg i{font-style:normal;font-size:1.7em;line-height:1}
+.rec{border-top:.09em solid;line-height:1.05}
+.box{display:inline-block;width:.55em;height:.8em;border:.08em solid;opacity:.7}
+.cur{display:inline-block;width:0;height:1.05em;align-self:center;border-left:.13em solid;margin:0 -.065em;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.ml{display:grid;gap:0;flex:1;align-content:start;line-height:1.32}.ml.two{grid-template-columns:1fr 1fr}.ml div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 1cqw;display:flex;gap:1cqw}.ml .on{background:#16200f;color:#dfe6d3;border-radius:3px}.ml .r{margin-left:auto}.ml em{margin-left:auto;font-style:normal}
+.ttl{font-size:4.6cqw;line-height:1.2;flex:none;padding:0 1cqw}
+.home{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;flex:1;gap:1cqw;font-size:3.9cqw;text-align:center}.home div{display:grid;align-content:center;border-radius:5px;line-height:1.25}.home b{font-size:6.5cqw;line-height:1.1}.home .on{background:#16200f;color:#dfe6d3}
+.lcd table{border-collapse:collapse;width:100%;font-size:4.8cqw;line-height:1.35;table-layout:fixed}.lcd td,.lcd th{border-left:1.5px solid #16200f66;padding:0 1cqw;text-align:right;font-weight:600;overflow:hidden;white-space:nowrap}.lcd td:first-child,.lcd th:first-child{border:0;width:12%;font-size:4cqw}.lcd .on{background:#16200f;color:#dfe6d3}
+.foot{flex:none;text-align:right;height:7.4cqw;line-height:7.4cqw;font-size:5.6cqw}
+.name{display:flex;justify-content:space-between;color:#fff;font-weight:600;font-size:3.9cqw;padding:1.8cqw .8cqw 2.8cqw}
+.pad{display:grid;gap:1cqw 1.7cqw;grid-template-columns:repeat(6,1fr)}.pad+.pad{grid-template-columns:repeat(5,1fr);margin-top:1cqw}
+.cell{display:grid;grid-template-rows:4.5cqw auto}.lab{display:flex;justify-content:space-between;gap:.5cqw;font-size:3.35cqw;line-height:4.5cqw;font-weight:600;color:#ffd75e;white-space:nowrap;padding:0 .4cqw}.lab u{text-decoration:none;color:#ffc4d6;margin-left:auto}.lab span.w{color:#fff}.lab>:only-child{margin-inline:auto}.lab.two{margin-inline:-3cqw;justify-content:center;gap:1.2cqw;font-size:2.9cqw}.lab.two u{margin:0}.lab span.p{color:#ffc4d6}.lab u b{color:#ffd75e;font-weight:600}
+.key{border:0;border-radius:2.2cqw;height:8.6cqw;padding:0;background:var(--fn);color:#fff;font-weight:600;font-size:4.3cqw;line-height:1;box-shadow:inset 0 1px 0 #fff4,0 .7cqw 0 #0006;display:grid;place-items:center;position:relative}
+.key::after{content:"";position:absolute;inset:-1cqw -.8cqw}
+.pad+.pad .key{height:10.4cqw;font-size:5.6cqw;background:#f4f2ec;color:#1b1c20}
+.key.dk,.pad+.pad .key.dk{background:#5b5e68;color:#fff;font-size:4.4cqw}.pad+.pad .key.go{background:#ffd75e;color:#1b1c20}.pad+.pad .key.sm{font-size:3.9cqw}
+.pad+.pad .key.dk{background:#ff4500;color:#1b1c20}[data-model=c1] .pad+.pad .key.go{background:#fff}[data-model=c1] .pad+.pad .key.dk{background:#a8e10c}.key.sh{background:#ffd75e;color:#1b1c20}.key[data-k=on],.key[data-k=home],.key[data-k=up],.key[data-k=down],.key[data-k=left],.key[data-k=right],.key[data-k=ok],.key[data-k=pgup],.key[data-k=pgdn],.key[data-k=settings],.key[data-k=back],.key[data-k=mode],.key[data-k=alpha],[data-model^=c]:not([data-model=cw]) .key.sh{background:var(--top);color:#fff}[data-model^=c]:not([data-model=cw]) .key.sh{color:#ffd75e}.key.al[data-k=alpha]{color:#ffc4d6}.key.t{font-size:3.3cqw}
+.key:active,.key.hit{transform:translateY(.6cqw);box-shadow:inset 0 0 0 .8cqw #fff,0 0 0 1cqw #1b1c20}
+.nav{grid-column:3/5;grid-row:1/3;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:.5cqw;align-self:stretch;padding-top:3cqw}.nav .key{height:auto}.nav .key[data-k=up]{grid-area:1/2}.nav .key[data-k=left]{grid-area:2/1}.nav .key[data-k=right]{grid-area:2/3}.nav .key[data-k=down]{grid-area:3/2}
+.k-f{display:inline-grid;gap:.35cqw;justify-items:center}.k-f::before,.k-f::after{content:"";width:2cqw;height:1.6cqw;border:.4cqw solid;border-radius:.3cqw}.k-f i{width:3.4cqw;height:.4cqw;background:currentColor}
+.lab .k-f{transform:scale(.72);margin:0 -.5cqw;vertical-align:middle;margin-top:-1cqw}
+.bx{display:inline-block;width:.52em;height:.72em;border:.11em solid;border-radius:.08em}.key sup .bx,.lab sup .bx{width:.62em;height:.7em}.key>span{white-space:nowrap}.lab.n{font-size:2.55cqw}.pad+.pad .key.fm{font-size:3cqw}.f>:last-child:has(.sup){padding-top:.22em}.home small{font-size:.6em}
+sup{font-size:.68em;line-height:0;vertical-align:.45em}sub{font-size:.68em;line-height:0}
+.solo header,.solo .side,.solo footer{display:none}.solo main{display:block}.solo .stage{min-height:100vh;min-height:100dvh;justify-content:center}.solo .calc{width:min(96%,max(300px,(100vh - 124px)/2.02))}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.btn{min-height:44px;padding:6px 16px;border-radius:8px;border:1.5px solid currentColor;background:none;font-weight:600;font-size:15px}
+</style>
+<section class="stage" aria-label="Calculator">
+<div class="calc" id="calc"><div class="in"><div class="lcd" id="lcd" role="img" aria-label="Calculator screen"></div><div class="name"><span>Lam's Education</span><span id="mname"></span></div><div id="keys"></div></div></div>
+<div class="tools"><button class="btn" id="big">Big screen for projecting</button></div>
+<p id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+</section>
+<style>
+.side{padding:24px max(16px,3vw) 32px 24px;display:flex;flex-direction:column;gap:26px}
+@media(max-width:639px){.side{padding-left:16px}}
+h2{font-size:20px;line-height:1.2;margin-bottom:10px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:10px}.row h2{margin:0 auto 0 0}.row .btn{padding:4px 12px;color:var(--act)}
+.strip{display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;max-height:172px;min-height:44px;overflow-y:auto;container-type:normal}
+.chip{border:1.5px solid var(--line);border-radius:6px;padding:2px 8px;font-weight:600;font-size:15px;line-height:26px;min-width:32px;text-align:center}
+.chip.s{background:#ffd75e;border-color:#ffd75e;color:#1b1c20}.chip.a{background:#ffc4d6;border-color:#ffc4d6;color:#1b1c20}
+.empty{color:var(--soft)}
+.demo{display:grid}.demo button{display:flex;gap:12px;justify-content:space-between;align-items:center;text-align:left;min-height:46px;padding:7px 4px;border:0;border-top:1px solid var(--line);background:none}
+.demo button:hover{color:var(--act)}.demo span{color:var(--soft);font-size:14.5px;text-align:right}.demo .now{background:var(--body);color:#fff!important;border-radius:6px;padding-inline:10px}.demo .now span{color:#fff}
+details{border-top:1px solid var(--line);padding-top:12px}summary{font-weight:600;cursor:pointer;min-height:32px}details p{color:var(--soft);margin-top:6px}
+footer{padding:18px max(16px,3vw) 28px;color:var(--soft);font-size:14.5px;border-top:1px solid var(--line)}footer p{max-width:80ch}
+</style>
+<aside class="side">
+<section><div class="row"><h2>Keys pressed</h2><button class="btn" id="copy">Copy</button><button class="btn" id="clear">Clear</button></div><div class="strip" id="strip"></div></section>
+<section><div class="row"><h2>Watch it done</h2><button class="btn" id="stop" hidden>Stop</button></div><div class="demo" id="demo"></div></section>
+<details><summary>Typing on a computer keyboard</summary><p>Numbers, + − * / ( ) and . work as normal. Enter is equals, Backspace deletes, Escape is AC, and the arrow keys move the cursor. Type ^ for a power, ! for factorial, % for percent, r for a square root, f for a fraction, s c t for sin cos tan, and p for π.</p></details>
+</aside>
+</main>
+<footer><p>An independent practice tool for class. It is not made or endorsed by any calculator company, and the last digit of a very long calculation may differ from a handheld one.</p></footer>
+<script>{/* inside the notebook: size the calculator so all of it fits the window */const r=document.documentElement;if(r.classList.contains("inbook")){const fit=()=>{const c=document.getElementById("calc"),s=c?.closest(".stage"),hd=document.querySelector("header");if(!c||!c.offsetWidth)return;const k=c.offsetHeight/c.offsetWidth,ps=getComputedStyle(s),aw=s.clientWidth-parseFloat(ps.paddingLeft)-parseFloat(ps.paddingRight),ah=innerHeight-hd.offsetHeight-parseFloat(ps.paddingTop)-parseFloat(ps.paddingBottom);c.style.width=Math.max(180,Math.floor(Math.min(aw,ah/k)))+"px"};addEventListener("resize",fit);addEventListener("load",()=>{fit();requestAnimationFrame(fit);setTimeout(fit,300)});document.fonts?.ready.then(fit)}}</script><script src="engine.js"></script><script src="calc.js"></script><script src="ui.js"></script>
+</body></html>
