@@ -215,7 +215,7 @@ header{padding:calc(6px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-i
 
 /* calculator: only the calculator, floating */
 .calcw{position:fixed;z-index:30;width:290px;touch-action:none}
-.calcw iframe{display:block;width:100%;height:600px;border:0;background:transparent;color-scheme:normal}
+.calcw iframe{display:block;width:100%;height:600px;border:0;background:transparent}
 .calcw.drag{user-select:none}.calcw.drag iframe{pointer-events:none}
 .cbtn{position:absolute;top:-8px;width:32px;height:32px;min-height:0;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 2px 6px #0003;z-index:1}
 .cx{right:-4px}.cm{right:32px}.cbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
