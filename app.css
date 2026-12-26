@@ -208,12 +208,16 @@ header{padding:calc(6px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-i
 @media(min-width:1101px) and (max-width:1520px) and (pointer:fine){[data-look=lab] #tools .grp{gap:0;padding-right:4px;margin-right:4px}}
 [data-look=lab] .pg>button[data-pg]{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;padding-block:6px}
 
-/* calculator window */
-.calcw{position:fixed;z-index:30;display:flex;flex-direction:column;min-width:300px;min-height:320px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px #0d3b3a33;overflow:hidden;resize:both}
-.calcw.drag{user-select:none}.calcw.drag iframe{pointer-events:none}
-.chead{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 16px;border-bottom:1px solid var(--line);cursor:grab;touch-action:none;flex:none}.calcw.drag .chead{cursor:grabbing}.chead b{flex:1;font-weight:600;font-size:15px}
-.chead .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.cbody{flex:1;min-height:0}.cbody iframe{display:block;width:100%;height:100%;border:0}
+
 .ins svg{flex:none}
-@media(max-width:600px){.calcw{left:0!important;right:0;top:auto!important;bottom:var(--tb,0px);width:100%!important;height:min(calc(100dvh - var(--tb,0px) - 64px),640px)!important;max-width:none;border-radius:16px 16px 0 0;resize:none}.chead{cursor:default}}
+
 @media(max-width:1599px){#tools [data-a=calc] span{display:none}}
+
+/* calculator: only the calculator, floating */
+.calcw{position:fixed;z-index:30;width:290px;touch-action:none}
+.calcw iframe{display:block;width:100%;height:600px;border:0;background:transparent;color-scheme:normal}
+.calcw.drag{user-select:none}.calcw.drag iframe{pointer-events:none}
+.cbtn{position:absolute;top:-8px;width:32px;height:32px;min-height:0;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 2px 6px #0003;z-index:1}
+.cx{right:-4px}.cm{right:32px}.cbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cz{position:absolute;right:0;bottom:16px;width:28px;height:28px;cursor:nwse-resize;touch-action:none;border-radius:0 0 14px 0;background:linear-gradient(135deg,transparent 58%,#ffffff70 58% 64%,transparent 64% 74%,#ffffff70 74% 80%,transparent 80%)}
+@media(pointer:coarse){.cbtn{width:40px;height:40px;top:-12px}.cm{right:40px}.cz{width:40px;height:40px}}
