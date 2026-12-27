@@ -150,69 +150,98 @@ header{padding:calc(6px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-i
 @media(max-height:480px) and (orientation:landscape){header{padding-block:2px!important}header .ic,header .cta{min-height:36px;height:36px}[data-look=seaside] header{padding-bottom:9px!important}#app>#tools{order:0;flex-direction:row;overflow-x:auto;scrollbar-width:none;padding-block:0!important;border-bottom:1px solid var(--line)}#tools .row{overflow:visible;flex:none}#tools .zm{margin-left:0}#selbar{bottom:10px}#jobs{bottom:10px}}
 
 /* science lab */
-:root[data-look=lab]{--bar:light-dark(#e7f5f1,#0a2221);--on:light-dark(#0d3b3a,#e3f5f0);--pat:light-dark(#cde8e1,#123a37);--y:light-dark(#0c7c71,#2bb3a3);--yi:light-dark(#fff,#04201d);--bg:light-dark(#fff,#10302e);--ink:light-dark(#0d3b3a,#e3f5f0);--soft:light-dark(#4a6f6c,#9cc4bd);--line:light-dark(#c5e3db,#24514c);--desk:light-dark(#fff,#0f2b29);--pick:light-dark(#d8f0ea,#1c524c);--act:light-dark(#0c7c71,#6fdccb);--sel:#0c7c71;--deep:#0d3b3a;--rad:12px;--font:Nunito;--s0:#ffcb5c;--s1:#ff9f8c;--s2:#8fdcc9;--s3:#9fd0ff;--s4:#d6b8ff;--s5:#ffb977;--lip:light-dark(#a9d8cd,#071a19);--board:light-dark(#0d3b3a,#061918)}
+:root:is(:is([data-look=lab],[data-look=calm]),[data-look=calm]){--bar:light-dark(#e7f5f1,#0a2221);--on:light-dark(#0d3b3a,#e3f5f0);--pat:light-dark(#cde8e1,#123a37);--y:light-dark(#0c7c71,#2bb3a3);--yi:light-dark(#fff,#04201d);--bg:light-dark(#fff,#10302e);--ink:light-dark(#0d3b3a,#e3f5f0);--soft:light-dark(#4a6f6c,#9cc4bd);--line:light-dark(#c5e3db,#24514c);--desk:light-dark(#fff,#0f2b29);--pick:light-dark(#d8f0ea,#1c524c);--act:light-dark(#0c7c71,#6fdccb);--sel:#0c7c71;--deep:#0d3b3a;--rad:12px;--font:Nunito;--s0:#ffcb5c;--s1:#ff9f8c;--s2:#8fdcc9;--s3:#9fd0ff;--s4:#d6b8ff;--s5:#ffb977;--lip:light-dark(#a9d8cd,#071a19);--board:light-dark(#0d3b3a,#061918)}
 #brand{min-width:0;line-height:1.05}#brand small{display:none}h1 em{font-style:normal}
-[data-look=lab] body{background:var(--bar);background-size:25px 25px;background-image:linear-gradient(var(--pat) 1px,transparent 1px),linear-gradient(90deg,var(--pat) 1px,transparent 1px)}
-[data-look=lab] #app{padding:8px 14px 14px;gap:10px}
-[data-look=lab] header{background:none;padding-inline:4px;padding-bottom:0}
-[data-look=lab] h1{font:700 clamp(21px,2.9vw,34px)/1.1 Fredoka,Nunito,sans-serif;letter-spacing:0}[data-look=lab] h1 em{color:var(--act)}
-[data-look=lab] #brand small{display:block;font-size:13px;color:var(--soft);padding-left:1px}
-[data-look=lab] header .ic{background:var(--bg);border:1px solid var(--line)}
-[data-look=lab] .cta,[data-look=lab] .bad{font-weight:800;box-shadow:inset 0 -3px 0 #0003}
-[data-look=lab] #tools{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:4px 8px;box-shadow:0 3px 0 var(--lip)}
-[data-look=lab] #tools button[aria-pressed=true]:not(.sw){background:var(--y);color:var(--yi)}
-[data-look=lab] main{gap:12px}
-[data-look=lab] #side{background:var(--board);color:#fff;border:0;border-radius:18px;padding:10px 9px;width:228px;box-shadow:0 8px 22px #0d3b3a38;scrollbar-color:#3c7b75 transparent}
-[data-look=lab] #find{background:var(--bg);color:var(--ink);border:0}
-[data-look=lab] .sec,[data-look=lab] .sec.shut{background:none;color:#fff;border-radius:0 0 8px 8px;border-bottom:3px solid var(--c);margin-top:9px}[data-look=lab] .sec b{font:600 16px/1.3 Fredoka,Nunito,sans-serif}[data-look=lab] .sec.has{box-shadow:none;background:#ffffff1f}
-[data-look=lab] .pg{background:var(--bg);color:var(--ink);border-radius:8px;box-shadow:inset 0 -2px 0 var(--lip);margin:4px 0 0 calc(var(--lv)*14px);font-weight:700}[data-look=lab] .pg>.grip{margin-right:0}[data-look=lab] .pg:hover{background:var(--pick)}[data-look=lab] .pg[aria-current]{background:var(--y);color:var(--yi);box-shadow:inset 0 -2px 0 #0003}
-[data-look=lab] #side .add{color:#bfe9df}[data-look=lab] .drop{background:#ffcb5c}
-[data-look=lab] #list p{padding:0 6px}
-[data-look=lab] #desk{border-radius:18px;box-shadow:0 0 0 1px var(--line),0 8px 22px #0d3b3a24}
-[data-look=lab] dialog h2,[data-look=lab] #empty h2,[data-look=lab] #whos h3{font-family:Fredoka,Nunito,sans-serif;font-weight:700}
-[data-look=lab] #jobs,[data-look=lab] .pop{border-radius:16px}
+:is([data-look=lab],[data-look=calm]) body{background:var(--bar);background-size:25px 25px;background-image:linear-gradient(var(--pat) 1px,transparent 1px),linear-gradient(90deg,var(--pat) 1px,transparent 1px)}
+:is([data-look=lab],[data-look=calm]) #app{padding:8px 14px 14px;gap:10px}
+:is([data-look=lab],[data-look=calm]) header{background:none;padding-inline:4px;padding-bottom:0}
+:is([data-look=lab],[data-look=calm]) h1{font:700 clamp(21px,2.9vw,34px)/1.1 Fredoka,Nunito,sans-serif;letter-spacing:0}:is([data-look=lab],[data-look=calm]) h1 em{color:var(--act)}
+:is([data-look=lab],[data-look=calm]) #brand small{display:block;font-size:13px;color:var(--soft);padding-left:1px}
+:is([data-look=lab],[data-look=calm]) header .ic{background:var(--bg);border:1px solid var(--line)}
+:is([data-look=lab],[data-look=calm]) .cta,:is([data-look=lab],[data-look=calm]) .bad{font-weight:800;box-shadow:inset 0 -3px 0 #0003}
+:is([data-look=lab],[data-look=calm]) #tools{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:4px 8px;box-shadow:0 3px 0 var(--lip)}
+:is([data-look=lab],[data-look=calm]) #tools button[aria-pressed=true]:not(.sw){background:var(--y);color:var(--yi)}
+:is([data-look=lab],[data-look=calm]) main{gap:12px}
+:is([data-look=lab],[data-look=calm]) #side{background:var(--board);color:#fff;border:0;border-radius:18px;padding:10px 9px;width:228px;box-shadow:0 8px 22px #0d3b3a38;scrollbar-color:#3c7b75 transparent}
+:is([data-look=lab],[data-look=calm]) #find{background:var(--bg);color:var(--ink);border:0}
+:is([data-look=lab],[data-look=calm]) .sec,:is([data-look=lab],[data-look=calm]) .sec.shut{background:none;color:#fff;border-radius:0 0 8px 8px;border-bottom:3px solid var(--c);margin-top:9px}:is([data-look=lab],[data-look=calm]) .sec b{font:600 16px/1.3 Fredoka,Nunito,sans-serif}:is([data-look=lab],[data-look=calm]) .sec.has{box-shadow:none;background:#ffffff1f}
+:is([data-look=lab],[data-look=calm]) .pg{background:var(--bg);color:var(--ink);border-radius:8px;box-shadow:inset 0 -2px 0 var(--lip);margin:4px 0 0 calc(var(--lv)*14px);font-weight:700}:is([data-look=lab],[data-look=calm]) .pg>.grip{margin-right:0}:is([data-look=lab],[data-look=calm]) .pg:hover{background:var(--pick)}:is([data-look=lab],[data-look=calm]) .pg[aria-current]{background:var(--y);color:var(--yi);box-shadow:inset 0 -2px 0 #0003}
+:is([data-look=lab],[data-look=calm]) #side .add{color:#bfe9df}:is([data-look=lab],[data-look=calm]) .drop{background:#ffcb5c}
+:is([data-look=lab],[data-look=calm]) #list p{padding:0 6px}
+:is([data-look=lab],[data-look=calm]) #desk{border-radius:18px;box-shadow:0 0 0 1px var(--line),0 8px 22px #0d3b3a24}
+:is([data-look=lab],[data-look=calm]) dialog h2,:is([data-look=lab],[data-look=calm]) #empty h2,:is([data-look=lab],[data-look=calm]) #whos h3{font-family:Fredoka,Nunito,sans-serif;font-weight:700}
+:is([data-look=lab],[data-look=calm]) #jobs,:is([data-look=lab],[data-look=calm]) .pop{border-radius:16px}
 .card[data-k=lab] .mini{grid-template-rows:20px 1fr}.card[data-k=lab] .top{background-image:linear-gradient(var(--pat) 1px,transparent 1px),linear-gradient(90deg,var(--pat) 1px,transparent 1px);background-size:8px 8px}.card[data-k=lab] .mini i{margin-inline:4px}
-[data-look=lab] body.solo #app{padding:0;gap:0}[data-look=lab] body.solo #desk,[data-look=lab] body.solo #tools{border-radius:0;box-shadow:none}
-@media(max-width:900px){[data-look=lab] #side{border-radius:0 18px 18px 0;width:min(290px,86vw);box-shadow:10px 0 30px #0006}[data-look=lab] #app{padding:4px 10px 10px;gap:8px}}
-@media(max-width:600px){[data-look=lab] #app{padding:0;gap:0}[data-look=lab] header{padding-inline:10px;padding-bottom:7px}[data-look=lab] h1{font-size:18px}[data-look=lab] #brand small{display:none}[data-look=lab] #brand{flex:1 1 40px}[data-look=lab] #desk{border-radius:0}[data-look=lab] #tools{border-radius:16px 16px 0 0;border-width:1px 0 0;box-shadow:0 -4px 14px #0d3b3a1f}}
-@media(max-height:480px) and (orientation:landscape){[data-look=lab] #app{padding:0 6px;gap:4px}[data-look=lab] #brand small{display:none}[data-look=lab] h1{font-size:18px}[data-look=lab] #desk{border-radius:10px 10px 0 0}}
-@media(pointer:coarse) and (min-width:901px){[data-look=lab] #side{width:270px}}
+:is([data-look=lab],[data-look=calm]) body.solo #app{padding:0;gap:0}:is([data-look=lab],[data-look=calm]) body.solo #desk,:is([data-look=lab],[data-look=calm]) body.solo #tools{border-radius:0;box-shadow:none}
+@media(max-width:900px){:is([data-look=lab],[data-look=calm]) #side{border-radius:0 18px 18px 0;width:min(290px,86vw);box-shadow:10px 0 30px #0006}:is([data-look=lab],[data-look=calm]) #app{padding:4px 10px 10px;gap:8px}}
+@media(max-width:600px){:is([data-look=lab],[data-look=calm]) #app{padding:0;gap:0}:is([data-look=lab],[data-look=calm]) header{padding-inline:10px;padding-bottom:7px}:is([data-look=lab],[data-look=calm]) h1{font-size:18px}:is([data-look=lab],[data-look=calm]) #brand small{display:none}:is([data-look=lab],[data-look=calm]) #brand{flex:1 1 40px}:is([data-look=lab],[data-look=calm]) #desk{border-radius:0}:is([data-look=lab],[data-look=calm]) #tools{border-radius:16px 16px 0 0;border-width:1px 0 0;box-shadow:0 -4px 14px #0d3b3a1f}}
+@media(max-height:480px) and (orientation:landscape){:is([data-look=lab],[data-look=calm]) #app{padding:0 6px;gap:4px}:is([data-look=lab],[data-look=calm]) #brand small{display:none}:is([data-look=lab],[data-look=calm]) h1{font-size:18px}:is([data-look=lab],[data-look=calm]) #desk{border-radius:10px 10px 0 0}}
+@media(pointer:coarse) and (min-width:901px){:is([data-look=lab],[data-look=calm]) #side{width:270px}}
 @media(min-width:1101px) and (max-width:1520px) and (pointer:fine){#tools{gap:0}#tools .ic{width:37px}#tools .grp{gap:0;padding-right:4px;margin-right:4px}#tools .txtb{padding:0 7px}#tools input[type=range]{width:66px}.sw{width:28px}.nib{width:26px}}
 /* polish: quiet chrome, one accent, even spacing */
-[data-look=lab] body{background-image:none}
-[data-look=lab] #app{padding:8px 16px 16px;gap:12px}
-[data-look=lab] header{gap:8px}
-[data-look=lab] h1{font-weight:600}
-[data-look=lab] .cta,[data-look=lab] .bad{font-weight:600;box-shadow:none}
-[data-look=lab] .cta:hover{background:color-mix(in srgb,var(--y) 88%,#000)}
-[data-look=lab] .txtb,[data-look=lab] dialog h2,[data-look=lab] #empty h2{font-weight:600}
-[data-look=lab] #tools{box-shadow:none;padding:4px 8px}
-[data-look=lab] #tools .grp{gap:4px;padding-right:8px;margin-right:8px}
-[data-look=lab] #tools button[aria-pressed=true]:not(.sw),[data-look=lab] #tools button[aria-expanded=true]{background:var(--pick);color:var(--act)}
-[data-look=lab] #tools button[data-t][aria-pressed=true],[data-look=lab] #tools button[data-a=shapes][aria-pressed=true]{background:var(--y);color:var(--yi)}
-[data-look=lab] #tools button:not([aria-pressed=true]):not(.sw):hover{background:color-mix(in srgb,var(--pick) 60%,transparent)}
-[data-look=lab] #side{width:248px;padding:12px 8px;box-shadow:none}
-[data-look=lab] #top{margin-bottom:4px}
-[data-look=lab] .sec,[data-look=lab] .sec.shut{margin-top:16px;min-height:32px}[data-look=lab] #list>.sec:first-child{margin-top:8px}
-[data-look=lab] .sec b{font-weight:600}
-[data-look=lab] .pg{box-shadow:none;font-weight:500;min-height:32px;margin:4px 0 0 calc(var(--lv)*12px);border-radius:8px}
-[data-look=lab] .pg>button[data-pg]{min-height:32px;padding:4px}
-[data-look=lab] .pg[aria-current]{box-shadow:none;font-weight:600}
-[data-look=lab] #side .add{margin-top:12px!important;font-weight:500}
-[data-look=lab] #desk{box-shadow:0 0 0 1px var(--line),0 4px 16px #0d3b3a14}
-[data-look=lab] #jobs,[data-look=lab] .pop,[data-look=lab] dialog{box-shadow:0 8px 24px #0d3b3a24}
-@media(pointer:coarse){[data-look=lab] .sec,[data-look=lab] .pg,[data-look=lab] .pg>button[data-pg]{min-height:40px}}
-@media(max-width:900px){[data-look=lab] #side{width:min(296px,86vw);box-shadow:8px 0 24px #0d3b3a33}}
-@media(max-width:600px){[data-look=lab] #app{padding:0;gap:0}[data-look=lab] #tools{box-shadow:0 -4px 16px #0d3b3a14;padding:4px}}
-@media(max-height:480px) and (orientation:landscape){[data-look=lab] #app{padding:0 8px;gap:4px}}
-@media(min-width:1101px) and (max-width:1520px) and (pointer:fine){[data-look=lab] #tools .grp{gap:0;padding-right:4px;margin-right:4px}}
-[data-look=lab] .pg>button[data-pg]{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;padding-block:6px}
+:is([data-look=lab],[data-look=calm]) body{background-image:none}
+:is([data-look=lab],[data-look=calm]) #app{padding:8px 16px 16px;gap:12px}
+:is([data-look=lab],[data-look=calm]) header{gap:8px}
+:is([data-look=lab],[data-look=calm]) h1{font-weight:600}
+:is([data-look=lab],[data-look=calm]) .cta,:is([data-look=lab],[data-look=calm]) .bad{font-weight:600;box-shadow:none}
+:is([data-look=lab],[data-look=calm]) .cta:hover{background:color-mix(in srgb,var(--y) 88%,#000)}
+:is([data-look=lab],[data-look=calm]) .txtb,:is([data-look=lab],[data-look=calm]) dialog h2,:is([data-look=lab],[data-look=calm]) #empty h2{font-weight:600}
+:is([data-look=lab],[data-look=calm]) #tools{box-shadow:none;padding:4px 8px}
+:is([data-look=lab],[data-look=calm]) #tools .grp{gap:4px;padding-right:8px;margin-right:8px}
+:is([data-look=lab],[data-look=calm]) #tools button[aria-pressed=true]:not(.sw),:is([data-look=lab],[data-look=calm]) #tools button[aria-expanded=true]{background:var(--pick);color:var(--act)}
+:is([data-look=lab],[data-look=calm]) #tools button[data-t][aria-pressed=true],:is([data-look=lab],[data-look=calm]) #tools button[data-a=shapes][aria-pressed=true]{background:var(--y);color:var(--yi)}
+:is([data-look=lab],[data-look=calm]) #tools button:not([aria-pressed=true]):not(.sw):hover{background:color-mix(in srgb,var(--pick) 60%,transparent)}
+:is([data-look=lab],[data-look=calm]) #side{width:248px;padding:12px 8px;box-shadow:none}
+:is([data-look=lab],[data-look=calm]) #top{margin-bottom:4px}
+:is([data-look=lab],[data-look=calm]) .sec,:is([data-look=lab],[data-look=calm]) .sec.shut{margin-top:16px;min-height:32px}:is([data-look=lab],[data-look=calm]) #list>.sec:first-child{margin-top:8px}
+:is([data-look=lab],[data-look=calm]) .sec b{font-weight:600}
+:is([data-look=lab],[data-look=calm]) .pg{box-shadow:none;font-weight:500;min-height:32px;margin:4px 0 0 calc(var(--lv)*12px);border-radius:8px}
+:is([data-look=lab],[data-look=calm]) .pg>button[data-pg]{min-height:32px;padding:4px}
+:is([data-look=lab],[data-look=calm]) .pg[aria-current]{box-shadow:none;font-weight:600}
+:is([data-look=lab],[data-look=calm]) #side .add{margin-top:12px!important;font-weight:500}
+:is([data-look=lab],[data-look=calm]) #desk{box-shadow:0 0 0 1px var(--line),0 4px 16px #0d3b3a14}
+:is([data-look=lab],[data-look=calm]) #jobs,:is([data-look=lab],[data-look=calm]) .pop,:is([data-look=lab],[data-look=calm]) dialog{box-shadow:0 8px 24px #0d3b3a24}
+@media(pointer:coarse){:is([data-look=lab],[data-look=calm]) .sec,:is([data-look=lab],[data-look=calm]) .pg,:is([data-look=lab],[data-look=calm]) .pg>button[data-pg]{min-height:40px}}
+@media(max-width:900px){:is([data-look=lab],[data-look=calm]) #side{width:min(296px,86vw);box-shadow:8px 0 24px #0d3b3a33}}
+@media(max-width:600px){:is([data-look=lab],[data-look=calm]) #app{padding:0;gap:0}:is([data-look=lab],[data-look=calm]) #tools{box-shadow:0 -4px 16px #0d3b3a14;padding:4px}}
+@media(max-height:480px) and (orientation:landscape){:is([data-look=lab],[data-look=calm]) #app{padding:0 8px;gap:4px}}
+@media(min-width:1101px) and (max-width:1520px) and (pointer:fine){:is([data-look=lab],[data-look=calm]) #tools .grp{gap:0;padding-right:4px;margin-right:4px}}
+:is([data-look=lab],[data-look=calm]) .pg>button[data-pg]{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;padding-block:6px}
 
 
 .ins svg{flex:none}
 
 @media(max-width:1599px){#tools [data-a=calc] span{display:none}}
 
+
+/* calm: minimal pastel, the notes come first */
+:root[data-look=calm]{--bar:light-dark(#f6f5f2,#17181c);--on:light-dark(#2b2e35,#eceae6);--pat:transparent;--y:light-dark(#dfe4fb,#3a4170);--yi:light-dark(#2f3a86,#e3e7ff);--bg:light-dark(#fff,#202228);--ink:light-dark(#2b2e35,#eceae6);--soft:light-dark(#6c707a,#a5a8b1);--line:light-dark(#e7e5e0,#33353d);--desk:light-dark(#fff,#1c1e23);--pick:light-dark(#f0eefa,#2c2f3b);--act:light-dark(#4c58a8,#aab4f5);--sel:#5866c4;--deep:#2b2e35;--rad:10px;--font:Figtree;--s0:#f7e3a8;--s1:#f6c9cf;--s2:#bfe3d4;--s3:#c7daf5;--s4:#dccff2;--s5:#f5d3b8;--lip:transparent;--board:light-dark(#fbfaf8,#1c1d22)}
+[data-look=calm] body{background:var(--bar);background-image:none}
+[data-look=calm] h1{font:600 clamp(18px,1.8vw,22px)/1.2 Figtree,system-ui,sans-serif;letter-spacing:-.01em}
+[data-look=calm] h1 em{color:inherit;font-style:normal}
+[data-look=calm] #brand small{font-size:12px}
+[data-look=calm] header .ic{background:none;border-color:transparent}
+[data-look=calm] header .ic:hover{background:var(--pick)}
+[data-look=calm] .cta,[data-look=calm] .bad{font-weight:600;box-shadow:none}
+[data-look=calm] .cta{background:var(--y);color:var(--yi)}
+[data-look=calm] .cta:hover{background:color-mix(in srgb,var(--y) 85%,var(--act))}
+[data-look=calm] #tools{border-color:var(--line);border-radius:12px;box-shadow:none}
+[data-look=calm] #side{background:var(--board);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:none;scrollbar-color:var(--line) transparent}
+[data-look=calm] #find{background:var(--bg);border:1px solid var(--line)}
+[data-look=calm] .sec,[data-look=calm] .sec.shut{color:var(--ink);border-bottom:2px solid var(--c);border-radius:0}
+[data-look=calm] .sec b{font:600 15px/1.3 Figtree,system-ui,sans-serif}
+[data-look=calm] .sec.has{background:var(--pick)}
+[data-look=calm] .pg{background:none;color:var(--ink);font-weight:500}
+[data-look=calm] .pg:hover{background:var(--pick)}
+[data-look=calm] .pg[aria-current]{background:var(--y);color:var(--yi);font-weight:600}
+[data-look=calm] #side .add{color:var(--soft)}
+[data-look=calm] .drop{background:var(--s0)}
+[data-look=calm] #desk{border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+[data-look=calm] dialog h2,[data-look=calm] #empty h2,[data-look=calm] #whos h3{font-family:Figtree,system-ui,sans-serif;font-weight:600}
+[data-look=calm] #jobs,[data-look=calm] .pop,[data-look=calm] dialog{box-shadow:0 6px 20px #0000001a;border-radius:12px}
+@media(max-width:900px){[data-look=calm] #side{border-radius:0 12px 12px 0;border-width:0 1px 0 0;box-shadow:6px 0 20px #0000001f}}
+@media(max-width:600px){[data-look=calm] #desk{border-radius:0;box-shadow:none}[data-look=calm] #tools{border-radius:12px 12px 0 0;border-width:1px 0 0;box-shadow:0 -2px 10px #00000010}}
+[data-look=calm] body.solo #desk,[data-look=calm] body.solo #tools{border-radius:0;box-shadow:none}
 /* calculator: only the calculator, floating */
 .calcw{position:fixed;z-index:30;width:290px;touch-action:none}
 .calcw iframe{display:block;width:100%;height:600px;border:0;background:transparent}
