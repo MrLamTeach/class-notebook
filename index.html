@@ -6,7 +6,7 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Notebook"><meta name="theme-color" content="#f6f5f2">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fredoka:wght@500;600;700&family=Lexend:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap">
-<script>{let k='calm';try{k=JSON.parse(localStorage.getItem('lamnb:look3'))||k}catch{}if(k!=='sorbet')document.documentElement.dataset.look=k}</script>
+<script>{try{const t=JSON.parse(localStorage.getItem('lamnb:theme'));if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}let k='calm';try{k=JSON.parse(localStorage.getItem('lamnb:look3'))||k}catch{}if(k!=='sorbet')document.documentElement.dataset.look=k}</script>
 <link rel="stylesheet" href="app.css"></head><body>
 <div id="app">
 <header>
@@ -14,7 +14,7 @@
  <div id="brand"><h1 id="nbname">Lam's class notebook</h1><small>Lam's Education</small></div>
  <span id="state" role="status">Opening…</span>
  <button id="people" hidden></button>
- <button id="style" class="ic" aria-label="Notebook style" title="Notebook style"></button>
+ <button id="mode" class="ic" aria-label="Light or dark" title="Light or dark"></button><button id="style" class="ic" aria-label="Notebook style" title="Notebook style"></button>
  <button id="share" class="cta">Share</button>
 </header>
 <div id="tools" role="toolbar" aria-label="Drawing tools"></div>

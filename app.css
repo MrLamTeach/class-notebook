@@ -242,6 +242,18 @@ header{padding:calc(6px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-i
 @media(max-width:900px){[data-look=calm] #side{border-radius:0 12px 12px 0;border-width:0 1px 0 0;box-shadow:6px 0 20px #0000001f}}
 @media(max-width:600px){[data-look=calm] #desk{border-radius:0;box-shadow:none}[data-look=calm] #tools{border-radius:12px 12px 0 0;border-width:1px 0 0;box-shadow:0 -2px 10px #00000010}}
 [data-look=calm] body.solo #desk,[data-look=calm] body.solo #tools{border-radius:0;box-shadow:none}
+[data-look=calm] #side{width:216px;padding:8px 6px}
+[data-look=calm] #list{font-size:14px}
+[data-look=calm] #find{min-height:32px;font-size:14px}
+[data-look=calm] .sec,[data-look=calm] .sec.shut{margin-top:8px;min-height:28px}
+[data-look=calm] #list>.sec:first-child{margin-top:4px}
+[data-look=calm] .sec b{font-size:14px}
+[data-look=calm] .pg{min-height:26px;margin:1px 0 0 calc(var(--lv)*10px);border-radius:6px}
+[data-look=calm] .pg>button[data-pg]{min-height:26px;padding:2px 4px;line-height:1.25}
+[data-look=calm] #side .ic,[data-look=calm] #side .grip{min-height:26px}
+[data-look=calm] #side .add{margin-top:8px!important;min-height:30px}
+@media(pointer:coarse){[data-look=calm] .sec,[data-look=calm] .pg,[data-look=calm] .pg>button[data-pg],[data-look=calm] #side .ic,[data-look=calm] #side .grip{min-height:36px}[data-look=calm] .pg{margin-top:2px}[data-look=calm] #side{width:240px}}
+@media(max-width:900px){[data-look=calm] #side{width:min(260px,84vw)}}
 /* calculator: only the calculator, floating */
 .calcw{position:fixed;z-index:30;width:290px;touch-action:none}
 .calcw iframe{display:block;width:100%;height:600px;border:0;background:transparent}
