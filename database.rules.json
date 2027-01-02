@@ -66,7 +66,7 @@
       "$nb": {
         ".read": "auth != null && (root.child('nb/'+$nb+'/owner').val() === auth.uid || (root.child('nb/'+$nb+'/open').val() === true && (root.child('nb/'+$nb+'/signin').val() !== true || auth.provider !== 'anonymous')))",
         "$uid": {
-          ".write": "auth != null && auth.uid === $uid && (root.child('nb/'+$nb+'/owner').val() === auth.uid || (root.child('nb/'+$nb+'/open').val() === true && (root.child('nb/'+$nb+'/signin').val() !== true || auth.provider !== 'anonymous')) || !newData.exists())",
+          ".write": "auth != null && auth.uid === $uid && ((root.child('nb/'+$nb+'/owner').val() === auth.uid || (root.child('nb/'+$nb+'/open').val() === true && (root.child('nb/'+$nb+'/signin').val() !== true || auth.provider !== 'anonymous'))) || !newData.exists())",
           "$tab": {
             "name": {
               ".validate": "newData.isString() && newData.val().length <= 40"
