@@ -1,1 +1,31 @@
-{"name":"Lam's class notebook","short_name":"Notebook","display":"standalone","background_color": "#f6f5f2","theme_color": "#f6f5f2","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+{
+ "name": "Lam's class notebook",
+ "short_name": "Notebook",
+ "display": "standalone",
+ "background_color": "#f6f5f2",
+ "theme_color": "#f6f5f2",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ],
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "description": "Lam's shared class notebook",
+ "orientation": "any"
+}
